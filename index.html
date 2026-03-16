@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNB Promotion | Garment & Printing Solutions - Pitabeddara</title>
+    <meta name="description" content="TNB Promotion - Professional garment manufacturing, T-shirt printing, Polo shirts, and custom clothing in Malpudanella, Pitabeddara, Sri Lanka.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tnbRed: '#E31E24',
+                        tnbDark: '#0F0F0F',
+                        tnbGray: '#1F1F1F',
+                        tnbLight: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        sinhala: ['Noto Sans Sinhala', 'Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(227,30,36,0.3)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(227, 30, 36, 0.2);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            background: linear-gradient(to top, rgba(227, 30, 36, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .nav-scrolled {
+            background: rgba(15, 15, 15, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .float-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #E31E24 0%, #FF6B6B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #E31E24 0%, #C41E3A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(227, 30, 36, 0.4);
+        }
+        
+        .input-field:focus {
+            border-color: #E31E24;
+            box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1);
+        }
+
+        /* Preloader */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0F0F0F;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E31E24;
+            border-radius: 5px;
+        }
+
+        /* Pulse ring for WhatsApp */
+        .pulse-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            background-color: rgba(37, 211, 102, 0.5);
+            z-index: -1;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-tnbDark text-white font-sans overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="loader" class="loader-container">
+        <div class="text-center">
+            <img src="logo.jpg" alt="TNB Promotion" class="h-24 mx-auto mb-4 animate-bounce rounded-full shadow-2xl">
+            <div class="w-48 h-2 bg-gray-800 rounded-full overflow-hidden mx-auto">
+                <div class="h-full bg-tnbRed animate-[width_1s_ease-in-out_infinite]" style="width: 50%"></div>
+            </div>
+            <p class="mt-2 text-sm font-bold text-gray-500 tracking-widest">LOADING...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg overflow-hidden">
+                    <img src="logo.jpg" alt="TNB Promotion Logo" class="w-10 h-10 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">TNB <span class="text-tnbRed">Promotion</span></h1>
+                    <p class="text-xs text-gray-400 tracking-widest">GARMENT & PRINTING</p>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-tnbRed transition-colors font-medium text-sm">Home</a>
+                <a href="#about" class="hover:text-tnbRed transition-colors font-medium text-sm">About</a>
+                <a href="#services" class="hover:text-tnbRed transition-colors font-medium text-sm">Services</a>
+                <a href="#gallery" class="hover:text-tnbRed transition-colors font-medium text-sm">Gallery</a>
+                <a href="#jobs" class="hover:text-tnbRed transition-colors font-medium text-sm">Careers</a>
+                <a href="#order" class="hover:text-tnbRed transition-colors font-medium text-sm">Order</a>
+                <a href="#contact" class="px-6 py-2 bg-tnbRed rounded-full hover:bg-red-700 transition-all font-medium text-sm">Contact</a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tnbGray absolute w-full top-full left-0 border-t border-gray-800">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#home" class="hover:text-tnbRed transition-colors">Home</a>
+                <a href="#about" class="hover:text-tnbRed transition-colors">About</a>
+                <a href="#services" class="hover:text-tnbRed transition-colors">Services</a>
+                <a href="#gallery" class="hover:text-tnbRed transition-colors">Gallery</a>
+                <a href="#jobs" class="hover:text-tnbRed transition-colors">Careers</a>
+                <a href="#order" class="hover:text-tnbRed transition-colors">Order</a>
+                <a href="#contact" class="text-tnbRed font-medium">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-tnbDark"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center pt-20" data-aos="fade-up">
+            <div class="w-32 h-32 bg-white rounded-full mx-auto mb-6 flex items-center justify-center shadow-2xl">
+                <img src="logo.jpg" alt="TNB Promotion" class="w-28 h-28 object-contain rounded-full">
+            </div>
+            
+            <div class="inline-block mb-4 px-4 py-1 border border-tnbRed rounded-full text-tnbRed text-sm font-medium tracking-wider uppercase bg-black/50 backdrop-blur-sm">
+                Malpudanella, Pitabeddara
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+                TNB <span class="text-tnbRed">Promotion</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-4 max-w-2xl mx-auto font-medium">
+                Professional Garment Manufacturing & Custom Printing Solutions
+            </p>
+            <p class="text-lg text-gray-300 mb-8 font-sinhala">
+                ශර්ට්, ටී ශර්ට්, කොට්, කොට් කලිසම්, කොබි හැඩ, ස්කර්ට් සහිත ඕනෑම Design එකක් මෙහි නිම කර ගැනීමට පහසුකම්
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="tel:0706068800" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-2 shadow-lg">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+                <a href="#gallery" class="px-8 py-4 border-2 border-white rounded-full font-semibold text-lg hover:bg-white hover:text-tnbDark transition-all flex items-center gap-2 backdrop-blur-sm">
+                    <i class="fas fa-images"></i> View Products
+                </a>
+                <a href="#jobs" class="px-8 py-4 border-2 border-tnbRed text-tnbRed rounded-full font-semibold text-lg hover:bg-tnbRed hover:text-white transition-all flex items-center gap-2 backdrop-blur-sm">
+                    <i class="fas fa-briefcase"></i> Careers
+                </a>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:border-tnbRed transition-all">
+                    <i class="fas fa-cut text-4xl text-tnbRed mb-3"></i>
+                    <h3 class="text-xl font-bold">Custom Tailoring</h3>
+                    <p class="text-gray-300 text-sm mt-2">Any design, any style</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:border-tnbRed transition-all">
+                    <i class="fas fa-print text-4xl text-tnbRed mb-3"></i>
+                    <h3 class="text-xl font-bold">Quality Printing</h3>
+                    <p class="text-gray-300 text-sm mt-2">Vibrant & lasting colors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:border-tnbRed transition-all">
+                    <i class="fas fa-shipping-fast text-4xl text-tnbRed mb-3"></i>
+                    <h3 class="text-xl font-bold">Island-wide</h3>
+                    <p class="text-gray-300 text-sm mt-2">Delivery available</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-white/50"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-tnbDark">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800" alt="TNB Factory" class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -right-6 bg-tnbRed p-6 rounded-2xl shadow-xl hidden md:block">
+                            <p class="text-3xl font-bold">10+</p>
+                            <p class="text-sm">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">About Us</h2>
+                    <h3 class="text-4xl font-bold mb-6">Trusted Garment Manufacturer in <span class="text-gradient">Pitabeddara</span></h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        TNB Promotion is your local expert in garment manufacturing and custom printing, located in Malpudanella, Pitabeddara. We specialize in creating high-quality custom apparel including shirts, T-shirts, coats, coat pants, and skirts for individuals and businesses across Sri Lanka.
+                    </p>
+                    <p class="text-gray-400 mb-6 leading-relaxed font-sinhala text-lg">
+                        අපි ශර්ට්, ටී ශර්ට්, කොට්, කොට් කලිසම්, කොබි හැඩ, ස්කර්ට් සහිත ඕනෑම Design එකක් නිම කර දෙමු. ඔබේ අවශ්‍යතාවයට අනුව විශේෂිත ඇඳුම් නිෂ්පාදනය කිරීම අපගේ විශේෂත්වයයි.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-tnbRed"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Custom Designs</p>
+                                <p class="text-sm text-gray-500">Any style you need</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-tnbRed"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Quality Fabrics</p>
+                                <p class="text-sm text-gray-500">Premium materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-tnbRed"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Expert Tailors</p>
+                                <p class="text-sm text-gray-500">Skilled craftsmen</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-tnbRed"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Affordable Prices</p>
+                                <p class="text-sm text-gray-500">Best rates in area</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-tnbGray p-6 rounded-xl border-l-4 border-tnbRed">
+                        <p class="text-lg font-semibold mb-2">Contact us today:</p>
+                        <div class="flex flex-col gap-2">
+                            <a href="tel:0706068800" class="text-tnbRed text-xl font-bold hover:underline"><i class="fas fa-phone mr-2"></i>070 606 8800</a>
+                            <a href="tel:0776068800" class="text-tnbRed text-xl font-bold hover:underline"><i class="fas fa-phone mr-2"></i>077 606 8800</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-tnbGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">Our Services</h2>
+                <h3 class="text-4xl font-bold">What We <span class="text-gradient">Offer</span></h3>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto font-sinhala">
+                    ශර්ට්, ටී ශර්ට්, කොට්, කොට් කලිසම්, කොබි හැඩ, ස්කර්ට් සහිත ඕනෑම Design එකක් නිම කර ගැනීමට පහසුකම්
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1625910513413-5fc4e5e6727b?w=600" alt="Shirts" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-tshirt text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Shirts (ශර්ට්)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Custom formal and casual shirts tailored to your measurements and style preferences.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-Shirts" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-user text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">T-Shirts (ටී ශර්ට්)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Custom printed T-shirts with your designs, logos, or promotional messages.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600" alt="Coats" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-user-tie text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Coats (කොට්)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Professional coat tailoring for business, events, and formal occasions.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600" alt="Coat Pants" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-male text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Coat Pants (කොට් කලිසම්)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Matching trousers and formal pants tailored to complement your coats.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Frocks" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-female text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Frocks (කොබි හැඩ)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Beautiful frocks and dresses for all occasions, custom made to your design.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-tnbDark rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="600">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600" alt="Skirts" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-tnbRed/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-cut text-2xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Skirts (ස්කර්ට්)</h4>
+                        <p class="text-gray-400 text-sm mb-4">Custom skirts for school uniforms, office wear, and casual use.</p>
+                        <a href="#order" class="text-tnbRed font-medium hover:underline text-sm">Order Now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-tnbDark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">Our Work</h2>
+                <h3 class="text-4xl font-bold">Product <span class="text-gradient">Gallery</span></h3>
+                <p class="text-gray-400 mt-4 font-sinhala">අපගේ නිම කළ ඇඳුම් සහ මුද්‍රණ කටයුතු</p>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="filterGallery('all')" class="gallery-filter px-6 py-2 rounded-full bg-tnbRed text-white font-medium transition-all text-sm">All</button>
+                    <button onclick="filterGallery('shirts')" class="gallery-filter px-6 py-2 rounded-full bg-tnbGray hover:bg-tnbRed transition-all font-medium text-sm">Shirts</button>
+                    <button onclick="filterGallery('tshirts')" class="gallery-filter px-6 py-2 rounded-full bg-tnbGray hover:bg-tnbRed transition-all font-medium text-sm">T-Shirts</button>
+                    <button onclick="filterGallery('polo')" class="gallery-filter px-6 py-2 rounded-full bg-tnbGray hover:bg-tnbRed transition-all font-medium text-sm">Polo</button>
+                    <button onclick="filterGallery('factory')" class="gallery-filter px-6 py-2 rounded-full bg-tnbGray hover:bg-tnbRed transition-all font-medium text-sm">Factory</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid">
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="shirts" onclick="openLightbox(this)" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1625910513413-5fc4e5e6727b?w=600" alt="Shirt" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Formal Shirt</p>
+                            <p class="text-xs text-gray-200">Custom Tailored</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="tshirts" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-Shirt" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Printed T-Shirt</p>
+                            <p class="text-xs text-gray-200">Custom Design</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="polo" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1625910513413-5fc4e5e6727b?w=600" alt="Polo" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Polo T-Shirt</p>
+                            <p class="text-xs text-gray-200">Corporate Wear</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="factory" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Factory" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Our Factory</p>
+                            <p class="text-xs text-gray-200">Production</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="shirts" onclick="openLightbox(this)" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600" alt="Uniform" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">School Uniform</p>
+                            <p class="text-xs text-gray-200">Bulk Order</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="tshirts" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600" alt="Printing" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Screen Printing</p>
+                            <p class="text-xs text-gray-200">Vibrant Colors</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="factory" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600" alt="Sewing" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Sewing Unit</p>
+                            <p class="text-xs text-gray-200">Precision Work</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-xl cursor-pointer" data-category="polo" onclick="openLightbox(this)" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600" alt="Promo" class="w-full h-48 md:h-64 object-cover rounded-xl">
+                    <div class="gallery-overlay absolute inset-0 rounded-xl flex items-end p-4">
+                        <div>
+                            <p class="font-bold text-white text-sm">Promotional</p>
+                            <p class="text-xs text-gray-200">Branded Wear</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Facebook Feed Preview -->
+            <div class="mt-16" data-aos="fade-up">
+                <h4 class="text-2xl font-bold mb-6 text-center">Follow Us on <span class="text-tnbRed">Facebook</span></h4>
+                <div class="bg-tnbGray p-6 rounded-2xl border border-gray-800 max-w-2xl mx-auto">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.jpg" alt="TNB Promotion" class="w-14 h-14 object-contain">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-lg">TNB Promotion</h5>
+                            <p class="text-gray-400 text-sm">492 followers · 42 posts</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4 font-sinhala">අපගේ නවතම නිෂ්පාදන සහ ප්‍රomoções දැනගැනීමට අපගේ Facebook පිටුව Like කරන්න</p>
+                    <a href="https://www.facebook.com/profile.php?id=100076630873573" target="_blank" class="btn-primary w-full py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                        <i class="fab fa-facebook-f"></i> Visit Facebook Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Opportunities Section -->
+    <section id="jobs" class="py-20 bg-tnbGray">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">Careers</h2>
+                    <h3 class="text-4xl font-bold mb-6">Join Our <span class="text-gradient">Team</span></h3>
+                    <p class="text-gray-400 mb-6">We are looking for skilled and dedicated individuals to join TNB Promotion. If you have experience in garment manufacturing or are willing to learn, we want to hear from you!</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="bg-tnbDark p-6 rounded-xl border-l-4 border-tnbRed hover:translate-x-2 transition-transform">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-bold">Tailor / Sewing Machine Operator</h4>
+                                <span class="bg-tnbRed/20 text-tnbRed px-3 py-1 rounded-full text-xs">Full Time</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-3">Experience with industrial sewing machines. Knowledge of shirt, trouser, and coat stitching preferred.</p>
+                            <div class="flex gap-4 text-sm text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Pitabeddara</span>
+                                <span><i class="fas fa-money-bill-wave mr-2"></i>Negotiable</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-tnbDark p-6 rounded-xl border-l-4 border-tnbRed hover:translate-x-2 transition-transform">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-bold">Screen Printing Assistant</h4>
+                                <span class="bg-tnbRed/20 text-tnbRed px-3 py-1 rounded-full text-xs">Full Time</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-3">Training provided. Must be detail-oriented and willing to learn printing techniques.</p>
+                            <div class="flex gap-4 text-sm text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Pitabeddara</span>
+                                <span><i class="fas fa-money-bill-wave mr-2"></i>Negotiable</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-tnbDark p-6 rounded-xl border-l-4 border-tnbRed hover:translate-x-2 transition-transform">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-bold">Cutting Machine Operator</h4>
+                                <span class="bg-tnbRed/20 text-tnbRed px-3 py-1 rounded-full text-xs">Full Time</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-3">Experience with fabric cutting machines. Knowledge of pattern cutting is a plus.</p>
+                            <div class="flex gap-4 text-sm text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Pitabeddara</span>
+                                <span><i class="fas fa-money-bill-wave mr-2"></i>Negotiable</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-tnbRed/10 border border-tnbRed/30 p-6 rounded-xl">
+                        <h5 class="font-bold text-tnbRed mb-2"><i class="fas fa-info-circle mr-2"></i>How to Apply</h5>
+                        <p class="text-gray-300 text-sm">Fill out the application form or call us directly. Bring your CV and visit our factory in Malpudanella, Pitabeddara.</p>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-tnbDark p-8 rounded-2xl shadow-xl border border-gray-800 sticky top-24">
+                        <h4 class="text-2xl font-bold mb-6">Apply <span class="text-tnbRed">Now</span></h4>
+                        <form id="jobForm" class="space-y-5" onsubmit="handleJobSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Full Name *</label>
+                                <input type="text" required class="input-field w-full bg-tnbGray border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Your full name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Phone Number *</label>
+                                <input type="tel" required class="input-field w-full bg-tnbGray border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="07X XXX XXXX">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Address *</label>
+                                <textarea required rows="2" class="input-field w-full bg-tnbGray border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Your current address"></textarea>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Experience *</label>
+                                    <select required class="input-field w-full bg-tnbGray border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all">
+                                        <option value="">Select</option>
+                                        <option value="0-1">0-1 Years</option>
+                                        <option value="1-3">1-3 Years</option>
+                                        <option value="3-5">3-5 Years</option>
+                                        <option value="5+">5+ Years</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Position *</label>
+                                    <select required class="input-field w-full bg-tnbGray border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all">
+                                        <option value="">Select</option>
+                                        <option value="tailor">Tailor</option>
+                                        <option value="printing">Printing</option>
+                                        <option value="cutting">Cutting</option>
+                                        <option value="helper">Helper</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Upload CV (Optional)</label>
+                                <div class="border-2 border-dashed border-gray-700 rounded-lg p-4 text-center hover:border-tnbRed transition-colors cursor-pointer" onclick="document.getElementById('cv-upload').click()">
+                                    <i class="fas fa-cloud-upload-alt text-2xl text-gray-500 mb-2"></i>
+                                    <p class="text-xs text-gray-400">Click to upload PDF/DOC</p>
+                                    <input type="file" id="cv-upload" class="hidden" accept=".pdf,.doc,.docx">
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full py-4 rounded-lg font-semibold flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Submit Application
+                            </button>
+                            
+                            <p class="text-xs text-gray-500 text-center">Or call us: <a href="tel:0706068800" class="text-tnbRed">070 606 8800</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="py-20 bg-tnbDark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">Custom Orders</h2>
+                <h3 class="text-4xl font-bold">Place Your <span class="text-gradient">Order</span></h3>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto font-sinhala">
+                    ඕනෑම Design එකක් අපට එවන්න, අපි එය ඔබට නිම කර දෙමු
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-3" data-aos="fade-right">
+                    <div class="bg-tnbGray p-8 rounded-2xl shadow-xl border border-gray-800">
+                        <h4 class="text-2xl font-bold mb-6">Order <span class="text-tnbRed">Details</span></h4>
+                        <form id="orderForm" class="space-y-5" onsubmit="handleOrderSubmit(event)">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Your Name *</label>
+                                    <input type="text" required class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Full Name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Phone Number *</label>
+                                    <input type="tel" required class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="07X XXX XXXX">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Email Address</label>
+                                <input type="email" class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="email@example.com">
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Clothing Type *</label>
+                                    <select required class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all">
+                                        <option value="">Select Type</option>
+                                        <option value="shirt">Shirt (ශර්ට්)</option>
+                                        <option value="tshirt">T-Shirt (ටී ශර්ට්)</option>
+                                        <option value="coat">Coat (කොට්)</option>
+                                        <option value="pants">Coat Pants (කොට් කලිසම්)</option>
+                                        <option value="frock">Frock (කොබි හැඩ)</option>
+                                        <option value="skirt">Skirt (ස්කර්ට්)</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-300">Quantity *</label>
+                                    <input type="number" required min="1" class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Number of pieces">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Upload Design / Reference</label>
+                                <div class="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center hover:border-tnbRed transition-colors cursor-pointer" onclick="document.getElementById('design-upload').click()">
+                                    <i class="fas fa-image text-3xl text-gray-500 mb-2"></i>
+                                    <p class="text-sm text-gray-400">Click to upload design or sample photo</p>
+                                    <p class="text-xs text-gray-600 mt-1">JPG, PNG, PDF</p>
+                                    <input type="file" id="design-upload" class="hidden" accept="image/*,.pdf">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Special Requirements</label>
+                                <textarea rows="3" class="input-field w-full bg-tnbDark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Size, color, fabric type, delivery date..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full py-4 rounded-lg font-semibold flex items-center justify-center gap-2">
+                                <i class="fas fa-shopping-cart"></i> Submit Order Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-2" data-aos="fade-left">
+                    <div class="sticky top-24 space-y-6">
+                        <div class="bg-gradient-to-br from-tnbRed to-red-900 p-6 rounded-2xl shadow-xl text-white">
+                            <h4 class="text-xl font-bold mb-4">Contact Directly</h4>
+                            <div class="space-y-3">
+                                <a href="tel:0706068800" class="flex items-center gap-3 text-lg hover:underline">
+                                    <i class="fas fa-phone-alt"></i> 070 606 8800
+                                </a>
+                                <a href="tel:0776068800" class="flex items-center gap-3 text-lg hover:underline">
+                                    <i class="fas fa-phone-alt"></i> 077 606 8800
+                                </a>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-white/20">
+                                <p class="text-sm opacity-90">WhatsApp us for quick response</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-tnbGray p-6 rounded-2xl border border-gray-800">
+                            <h5 class="font-bold mb-4">Our Services Include:</h5>
+                            <ul class="space-y-2 text-gray-400 text-sm">
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> Custom tailoring</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> Screen printing</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> Embroidery</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> Bulk orders</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> School uniforms</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-tnbRed"></i> Corporate wear</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-tnbGray p-6 rounded-2xl border border-gray-800">
+                            <h5 class="font-bold mb-2">Visit Our Factory</h5>
+                            <p class="text-gray-400 text-sm mb-3">Malpudanella, Pitabeddara, Matara</p>
+                            <p class="text-xs text-gray-500">Open: Monday - Saturday<br>8:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-tnbGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-tnbRed font-semibold mb-2 tracking-wider uppercase">Contact Us</h2>
+                <h3 class="text-4xl font-bold">Get In <span class="text-gradient">Touch</span></h3>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2" data-aos="fade-right">
+                    <div class="bg-tnbDark rounded-2xl overflow-hidden shadow-xl h-full min-h-[400px] relative border border-gray-800">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31736.17904013328!2d80.4167!3d6.1333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae16b0c5c3c6b7d%3A0x2b5c5c5c5c5c5c5c!2sPitabeddara%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1234567890"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            class="absolute inset-0">
+                        </iframe>
+                    </div>
+                </div>
+                
+                <div class="space-y-4" data-aos="fade-left">
+                    <div class="bg-tnbDark p-6 rounded-2xl shadow-xl border border-gray-800 hover:border-tnbRed transition-colors">
+                        <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-map-marker-alt text-xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Address</h4>
+                        <p class="text-gray-400 text-sm">Malpudanella, Pitabeddara<br>Matara District<br>Sri Lanka</p>
+                    </div>
+                    
+                    <div class="bg-tnbDark p-6 rounded-2xl shadow-xl border border-gray-800 hover:border-tnbRed transition-colors">
+                        <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-phone-alt text-xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Phone</h4>
+                        <div class="space-y-1">
+                            <a href="tel:0706068800" class="text-gray-400 hover:text-tnbRed transition-colors text-sm block">070 606 8800</a>
+                            <a href="tel:0776068800" class="text-gray-400 hover:text-tnbRed transition-colors text-sm block">077 606 8800</a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-tnbDark p-6 rounded-2xl shadow-xl border border-gray-800 hover:border-tnbRed transition-colors">
+                        <div class="w-12 h-12 bg-tnbRed/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fab fa-facebook-f text-xl text-tnbRed"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Facebook</h4>
+                        <a href="https://www.facebook.com/profile.php?id=100076630873573" target="_blank" class="text-gray-400 hover:text-tnbRed transition-colors text-sm break-all">
+                            @TNB Promotion
+                        </a>
+                        <p class="text-xs text-gray-600 mt-2">492 followers</p>
+                    </div>
+                    
+                    <a href="https://wa.me/94706068800" target="_blank" class="bg-green-600 p-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-green-700 transition-colors shadow-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <div class="text-left">
+                            <p class="font-bold text-sm">Chat on WhatsApp</p>
+                            <p class="text-xs opacity-90">Quick Response</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-12 pb-6 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.jpg" alt="TNB Promotion Logo" class="w-8 h-8 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">TNB <span class="text-tnbRed">Promotion</span></h4>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 max-w-md">
+                        Professional garment manufacturing and custom printing services in Pitabeddara, Sri Lanka. Quality craftsmanship for shirts, T-shirts, coats, and more.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=100076630873573" target="_blank" class="w-9 h-9 bg-tnbGray rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors text-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/94706068800" target="_blank" class="w-9 h-9 bg-tnbGray rounded-full flex items-center justify-center hover:bg-green-600 transition-colors text-sm">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:0706068800" class="w-9 h-9 bg-tnbGray rounded-full flex items-center justify-center hover:bg-tnbRed transition-colors text-sm">
+                            <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-3 text-sm uppercase tracking-wider">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#home" class="hover:text-tnbRed transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-tnbRed transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="hover:text-tnbRed transition-colors">Gallery</a></li>
+                        <li><a href="#jobs" class="hover:text-tnbRed transition-colors">Careers</a></li>
+                        <li><a href="#order" class="hover:text-tnbRed transition-colors">Order</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-3 text-sm uppercase tracking-wider">Services</h5>
+                    <ul class="space-y-2 text-gray-500 text-sm font-sinhala">
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">Shirts (ශර්ට්)</a></li>
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">T-Shirts (ටී ශර්ට්)</a></li>
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">Coats (කොට්)</a></li>
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">Frocks (කොබි හැඩ)</a></li>
+                        <li><a href="#services" class="hover:text-tnbRed transition-colors">Printing</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-xs">&copy; 2026 TNB Promotion. All rights reserved.</p>
+                <p class="text-gray-700 text-xs">Malpudanella, Pitabeddara, Sri Lanka</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+        <a href="https://wa.me/94706068800" target="_blank" class="relative float-btn w-14 h-14 bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform text-white text-2xl" title="WhatsApp">
+            <div class="pulse-ring"></div>
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=100076630873573" target="_blank" class="float-btn w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform text-white text-xl" title="Facebook" style="animation-delay: 0.2s">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="tel:0706068800" class="float-btn w-12 h-12 bg-tnbRed rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform text-white text-xl" title="Call Now" style="animation-delay: 0.4s">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" id="scrollTopBtn" class="hidden w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-700 transition-all text-white">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-tnbRed transition-colors">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Gallery Image" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border-4 border-white">
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-tnbGray p-6 rounded-2xl max-w-sm w-full text-center border border-gray-700 transform scale-90 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-3xl text-green-500"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Success!</h3>
+            <p class="text-gray-400 text-sm mb-6" id="successMessage">Your submission has been received.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary px-6 py-2 rounded-lg font-semibold text-sm">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                scrollTopBtn.classList.remove('hidden');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                scrollTopBtn.classList.add('hidden');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Gallery filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter');
+            
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.remove('bg-tnbGray');
+                    btn.classList.add('bg-tnbRed');
+                } else {
+                    btn.classList.remove('bg-tnbRed');
+                    btn.classList.add('bg-tnbGray');
+                }
+            });
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        });
+
+        // Form submissions
+        function handleJobSubmit(e) {
+            e.preventDefault();
+            showSuccess('Thank you for your application! We will contact you soon.');
+            e.target.reset();
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            showSuccess('Your order has been submitted! We will call you shortly.');
+            e.target.reset();
+        }
+
+        function showSuccess(message) {
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            const msgElement = document.getElementById('successMessage');
+            
+            msgElement.textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-90', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-90', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // File upload visual feedback
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const parent = this.closest('div');
+                    const icon = parent.querySelector('i');
+                    const text = parent.querySelector('p');
+                    
+                    icon.className = 'fas fa-check-circle text-2xl text-green-500 mb-2';
+                    text.textContent = `Selected: ${this.files[0].name}`;
+                    parent.classList.add('border-green-500');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
